@@ -77,3 +77,16 @@ setContent {
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。COUI 依其 Apache-2.0 许可使用。
+## 机型产品图（assets/deviceart）
+
+`uikit/src/main/assets/deviceart/*.webp` 是随库分发的机型产品图（OPPO / 一加 / 真我各系列代表图），
+其它模块或 App 直接 `assets.open("deviceart/<名字>.webp")` 取，不用各自再塞一份。
+
+取图顺序与档位约定（工具箱侧 `DeviceArt` 同一套规则）：
+
+1. `deviceart/<档位>/<型号代码>.webp`（档位见下）
+2. `deviceart/<型号代码>.webp`（平铺，仓库里的一机一图）
+3. `deviceart/<系列代表图>.webp`（仅欧加真，其它品牌不给别家的图）
+
+档位按发布年份：2024 及以后 `4k`、2022 及以后 `2k`、2018 及以后 `1k`、2016 及以后 `1080p`。
+大图进内存前按档位限长边（4k→1440、2k→1280、1080p→1080、其余 1024），避免 4K 原图顶穿堆。

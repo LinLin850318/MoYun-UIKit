@@ -94,11 +94,9 @@ fun MoDeviceCard(
     } else {
         Brush.linearGradient(listOf(Color(0xFFFFF3E7), Color(0xFFFFFCF8)))
     }
+    // 整张机型卡也是可点区域：按压走统一跟手回弹（卡片面积大，缩放压到 0.985 免得像在跳）
     val tap = if (onClick != null) {
-        Modifier.clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
-        ) { onClick() }
+        Modifier.moTap(scaleDown = 0.985f, onClick = { onClick() })
     } else Modifier
 
     Box(
@@ -158,10 +156,7 @@ fun MoDeviceCard(
                             .clip(RoundedCornerShape(50))
                             .then(
                                 if (onAction != null) {
-                                    Modifier.clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null,
-                                    ) { onAction() }
+                                    Modifier.moTap(scaleDown = 0.93f, onClick = { onAction() })
                                 } else Modifier,
                             )
                             .padding(vertical = 2.dp),

@@ -168,7 +168,7 @@ fun MoMiniChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
         modifier = modifier
             .clip(RoundedCornerShape(50))
             .background(COUITheme.colorScheme.labelPrimary.copy(alpha = 0.06f))
-            .clickable { onClick() }
+            .moTap(scaleDown = 0.94f, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),
     )
 }
@@ -186,7 +186,7 @@ fun MoPrimaryButton(
         modifier
             .clip(RoundedCornerShape(50))
             .background(MoMetrics.accent.copy(alpha = alpha))
-            .clickable(enabled = enabled) { onClick() }
+            .moTap(enabled = enabled, scaleDown = 0.965f, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 11.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -206,7 +206,7 @@ fun MoSecondaryButton(
         modifier
             .clip(RoundedCornerShape(50))
             .background(COUITheme.colorScheme.labelPrimary.copy(alpha = if (enabled) 0.06f else 0.03f))
-            .clickable(enabled = enabled) { onClick() }
+            .moTap(enabled = enabled, scaleDown = 0.965f, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 11.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -255,7 +255,7 @@ fun MoFilterPill(
             .clip(RoundedCornerShape(50))
             .background(container)
             .border(1.dp, outline, RoundedCornerShape(50))
-            .clickable { onClick() }
+            .moTap(onClick = { onClick() })
             .padding(horizontal = 14.dp, vertical = 9.dp),
     )
 }
@@ -334,7 +334,7 @@ fun MoPreferenceRow(
     Row(
         modifier
             .fillMaxWidth()
-            .clickable { onClick() }
+            .moTap(onClick = { onClick() })
             .heightIn(min = 60.dp)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -394,7 +394,7 @@ fun MoClickableRow(
     Row(
         modifier
             .fillMaxWidth()
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onClick() },
+            .moTap(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )

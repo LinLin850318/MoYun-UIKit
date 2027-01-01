@@ -46,7 +46,7 @@ dependencies {
     api("androidx.compose.ui:ui")
     api("androidx.compose.foundation:foundation")
     api("androidx.compose.runtime:runtime")
-    api("io.github.suqi8.coui.kmp:coui-ui:2.1.0")
+    api("io.github.suqi8.coui.kmp:coui-ui:2.3.0")
     // 不依赖 material3：开关、文本、卡片都用 COUI 自带的实现，宿主不会再被 Material 主题牵制
 }
 
@@ -55,7 +55,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "io.github.moyun"
             artifactId = "uikit"
-            version = "0.1.0"
+            version = "0.2.0"
             afterEvaluate { from(components["release"]) }
         }
     }
